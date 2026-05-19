@@ -1,0 +1,24 @@
+import express from 'express'
+import rateLimit from 'express-rate-limit'
+import router from './routes/blog.route.js'
+import morgan from 'morgan'
+
+const app = express()
+
+
+const limiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 100,
+    message: {error: 'Trop de requete depuis cette adresse ip, reessayez plus tard'}
+})
+
+app.use(express.json())
+app.use(limiter)
+app.use(morgan('combined'))
+
+
+app.use('/api', router)
+
+
+
+export default app

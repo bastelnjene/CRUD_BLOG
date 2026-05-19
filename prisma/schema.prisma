@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mongodb"
+  url =  env("DATABASE_URL")
+}
+
+model blog {
+  id                String @id @default(uuid()) @map("_id") 
+  auteur            String
+  titre             String @unique
+  description       String
+  postAt            DateTime @default(now())
+}
+  
